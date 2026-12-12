@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Objectifs — Univers de Pikarai</title>
+<style>
+body{background:#0d1117;color:#d6deeb;font-family:'Segoe UI',Tahoma,sans-serif;margin:0;padding:20px;display:flex;justify-content:center}
+.container{max-width:680px;width:100%}
+h1{text-align:center;color:#cdb4ff}
+.card{background:linear-gradient(145deg,#12161f,#1a202c);border:1px solid #30363d;border-radius:14px;padding:20px;margin:16px 0}
+.count{font-size:2.2rem;font-weight:700;color:#8fd0ff}
+.bar{background:#21262d;border-radius:10px;height:16px;overflow:hidden;margin:10px 0}
+.fill{background:linear-gradient(90deg,#58a6ff,#bc8cff);height:100%;width:0%;transition:width .6s}
+a{color:#cdb4ff}
+.small{color:#a8b3c7;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎯 Objectifs de Pikarai</h1>
+<p style="text-align:center"><a href="index.html">← Retour à l'Univers de Pikarai</a></p>
+
+<div class="card">
+<h2>💜 Twitch — pikarai2001</h2>
+<div class="count" id="twitch-count">…</div>
+<div>abonnés / followers en temps réel</div>
+<div class="bar"><div class="fill" id="twitch-bar"></div></div>
+<div class="small" id="twitch-goal">Objectif : 150 abonnés — Live Dégustation</div>
+</div>
+
+<div class="card"><h2>🎵 TikTok — @pikarai2001</h2><p><a href="https://www.tiktok.com/@pikarai2001" target="_blank">Voir le compte et le nombre d'abonnés en direct</a></p><p class="small">TikTok ne laisse pas afficher son compteur en direct sur un site extérieur ; le chiffre à jour est sur le profil.</p></div>
+<div class="card"><h2>📸 Instagram — @pikaraipop</h2><p><a href="https://www.instagram.com/pikaraipop" target="_blank">Voir le compte et le nombre d'abonnés en direct</a></p><p class="small">Instagram ne laisse pas afficher son compteur en direct sur un site extérieur ; le chiffre à jour est sur le profil.</p></div>
+<div class="card"><h2>🔴 YouTube — diamant&amp;perle</h2><p><a href="https://www.youtube.com/@diamant-perle" target="_blank">Voir la chaîne et le nombre d'abonnés en direct</a></p></div>
+<div class="card"><h2>🚀 Among Us</h2><p>Pseudo : <strong>pikarai</strong> — le code pour jouer est donné sur Discord pendant les lives.</p></div>
+</div>
+<script>
+async function majTwitch(){
+  try{
+    const r=await fetch('https://decapi.me/twitch/followcount/pikarai2001');
+    const n=parseInt((await r.text()).trim(),10);
+    if(!isNaN(n)){
+      document.getElementById('twitch-count').textContent=n;
+      document.getElementById('twitch-bar').style.width=Math.min(100,n/150*100)+'%';
+      document.getElementById('twitch-goal').textContent='Objectif : 150 abonnés — Live Dégustation ('+Math.max(0,150-n)+' restants)';
+    }
+  }catch(e){}
+}
+majTwitch(); setInterval(majTwitch,30000);
+</script>
+</body>
+</html>
